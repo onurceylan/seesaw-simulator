@@ -62,12 +62,16 @@ class SeesawSimulator {
         this.previewObject.className = 'weight-preview';
         this.previewObject.textContent = `${this.nextWeight}kg`;
         this.previewObject.style.display = 'none';
+        this.previewObject.style.left = '-9999px'; // Start offscreen
+        this.previewObject.style.top = '-9999px';
         this.seesawWrapper.appendChild(this.previewObject);
 
         // Landing indicator on the plank
         this.previewIndicator = document.createElement('div');
         this.previewIndicator.className = 'landing-indicator';
         this.previewIndicator.style.display = 'none';
+        this.previewIndicator.style.left = '-9999px'; // Start offscreen
+        this.previewIndicator.style.top = '-9999px';
         this.seesawWrapper.appendChild(this.previewIndicator);
     }
 
