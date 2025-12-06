@@ -187,7 +187,8 @@ body {
     background: linear-gradient(135deg, var(--object-color) 0%, #4a8bb8 100%);
     border: 3px solid rgba(255, 255, 255, 0.5);
     border-radius: 50%;
-    display: flex;
+    display: none;
+    /* Hidden by default */
     align-items: center;
     justify-content: center;
     color: var(--text-light);
