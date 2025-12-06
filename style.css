@@ -1,0 +1,221 @@
+/* CSS Variables for easy theming and maintenance */
+:root {
+    --bg-main: #f5f5f5;
+    --bg-canvas: #e8eef2;
+    --bg-footer: #8b9da8;
+    --stat-bg: #f0f4f7;
+    --stat-border: #e1e8ed;
+    --plank-color: #6b5638;
+    --pivot-color: #2c3e50;
+    --object-color: #5fa3d0;
+    --button-bg: #34495e;
+    --button-hover: #475b6e;
+    --text-dark: #2c3e50;
+    --text-light: #ffffff;
+    --text-muted: #7f8c8d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Stats Container at the top */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.stat-box {
+    background: var(--stat-bg);
+    border: 1px solid var(--stat-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Main canvas area */
+.canvas-container {
+    background: var(--bg-canvas);
+    padding: 80px 40px;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#seesawWrapper {
+    position: relative;
+    width: 600px;
+    height: 350px;
+}
+
+/* Container for dynamically placed objects */
+#objectsContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Objects shouldn't block clicks */
+    z-index: 10;
+}
+
+/* The seesaw plank - this is the clickable element */
+#seesawPlank {
+    position: absolute;
+    width: 450px;
+    height: 30px;
+    background: var(--plank-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) rotate(0deg);
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 5;
+}
+
+/* Hover effect for the plank */
+#seesawPlank:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Pivot/fulcrum element */
+#pivot {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 32px solid var(--pivot-color);
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Weight objects - styled as circles */
+.weight-object {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--object-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: dropIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 15;
+}
+
+/* Animation when object is dropped */
+@keyframes dropIn {
+    0% {
+        transform: translate(-50%, -150%) scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Footer section */
+.footer {
+    background: var(--bg-footer);
+    padding: 25px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reset button styling */
+#resetBtn {
+    background: var(--button-bg);
+    color: var(--text-light);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#resetBtn:hover {
+    background: var(--button-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#resetBtn:active {
+    transform: translateY(0);
+}
+
+#resetBtn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    #seesawWrapper {
+        width: 90vw;
+        max-width: 500px;
+    }
+    
+    #seesawPlank {
+        width: 350px;
+    }
+}
