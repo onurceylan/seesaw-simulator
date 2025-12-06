@@ -76,7 +76,31 @@ body {
     align-items: center;
     justify-content: center;
     position: relative;
+    /* Add subtle grid pattern for depth */
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
 }
+
+/* Distance markers - subtle visual guide */
+.canvas-container::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.1) 25%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.1) 75%,
+            transparent 100%);
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
 
 #seesawWrapper {
     position: relative;
@@ -89,7 +113,8 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
-    pointer-events: none; /* Objects shouldn't block clicks */
+    pointer-events: none;
+    /* Objects shouldn't block clicks */
     z-index: 10;
 }
 
@@ -134,7 +159,8 @@ body {
     position: absolute;
     width: 50px;
     height: 50px;
-    background: var(--object-color);
+    background: linear-gradient(135deg, var(--object-color) 0%, #4a8bb8 100%);
+    border: 3px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -142,12 +168,17 @@ body {
     color: var(--text-light);
     font-weight: 700;
     font-size: 13px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3);
     transform: translate(-50%, -50%);
     pointer-events: none;
     animation: dropIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     z-index: 15;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
+
 
 /* Animation when object is dropped */
 @keyframes dropIn {
@@ -155,6 +186,7 @@ body {
         transform: translate(-50%, -150%) scale(0);
         opacity: 0;
     }
+
     100% {
         transform: translate(-50%, -50%) scale(1);
         opacity: 1;
@@ -209,12 +241,12 @@ body {
         gap: 15px;
         padding: 20px;
     }
-    
+
     #seesawWrapper {
         width: 90vw;
         max-width: 500px;
     }
-    
+
     #seesawPlank {
         width: 350px;
     }
