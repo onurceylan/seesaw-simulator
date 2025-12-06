@@ -13,30 +13,8 @@ const CONFIG = {
     MIN_WEIGHT: 1,           // Minimum object weight in kg
     MAX_WEIGHT: 10,          // Maximum object weight in kg
     TORQUE_DIVISOR: 10,      // Divisor for torque to angle conversion
-    STORAGE_KEY: 'seesawState',  // LocalStorage key
-
-    // Color mapping for each weight (1-10 kg) - vibrant, distinct colors
-    WEIGHT_COLORS: [
-        '#FF6B6B',  // 1 kg - Coral Red
-        '#4ECDC4',  // 2 kg - Turquoise
-        '#FFE66D',  // 3 kg - Yellow
-        '#A8E6CF',  // 4 kg - Mint Green
-        '#FF8B94',  // 5 kg - Pink
-        '#C7CEEA',  // 6 kg - Lavender
-        '#FFDAC1',  // 7 kg - Peach
-        '#B4F8C8',  // 8 kg - Light Green
-        '#FBE7C6',  // 9 kg - Cream
-        '#A0C4FF'   // 10 kg - Sky Blue
-    ]
+    STORAGE_KEY: 'seesawState'  // LocalStorage key
 };
-
-/**
- * Get color for a specific weight value
- */
-function getColorForWeight(weight) {
-    // Weight is 1-10, array is 0-indexed
-    return CONFIG.WEIGHT_COLORS[weight - 1] || '#5fa3d0';
-}
 
 /**
  * Main application state
@@ -78,118 +56,52 @@ class SeesawSimulator {
     /**
      * Create preview elements for mouse hover
      */
-        return Math.floor(Math.random() * (CONFIG.MAX_WEIGHT - CONFIG.MIN_WEIGHT + 1)) + CONFIG.MIN_WEIGHT;
+    createPreviewElements() {
+        // Ghost weight object that follows mouse
+        this.previewObject = document.createElement('div');
+        this.previewObject.className = 'weight-preview';
+        this.previewObject.textContent = `${this.nextWeight}kg`;
+        this.previewObject.style.display = 'none';
+        this.seesawWrapper.appendChild(this.previewObject);
+
+        // Landing indicator on the plank
+        this.previewIndicator = document.createElement('div');
+        this.previewIndicator.className = 'landing-indicator';
+        this.previewIndicator.style.display = 'none';
+        this.seesawWrapper.appendChild(this.previewIndicator);
     }
 
-/**
- * Initialize all event listeners
- */
-initEventListeners() {
-    // Handle clicks on the canvas area (expanded from just plank)
-    this.canvasContainer.addEventListener('click', (e) => this.handleCanvasClick(e));
+        this.canvasContainer.addEventListener('click', (e) => this.handleCanvasClick(e));
 
-    // Show preview when mouse moves over canvas
-    this.canvasContainer.addEventListener('mousemove', (e) => this.handleMouseMove(e));
-
-    // Hide preview when mouse leaves canvas
-    this.canvasContainer.addEventListener('mouseleave', () => this.hidePreview());
-
-    // Handle reset button
-    this.resetBtn.addEventListener('click', () => this.resetSeesaw());
 }
 
 /**
- * Handle mouse movement over canvas - show preview
+ * Calculate the tilt angle based on torque
+ * Torque = weight × distance from center
  */
-handleMouseMove(event) {
-    const wrapperRect = this.seesawWrapper.getBoundingClientRect();
-    const mouseX = event.clientX - wrapperRect.left;
-    const mouseY = event.clientY - wrapperRect.top;
+calculateTilt() {
+    let leftTorque = 0;
+    let rightTorque = 0;
 
-    // Calculate where on the plank this corresponds to
-    const plankCenterX = 300; // Center of wrapper
-    const plankCenterY = 175;
+    // Sum up torques on each side
+    this.objects.forEach(obj => {
+        const torque = Math.abs(obj.weight * obj.distance);
 
-    // Get current angle in radians
-    const angleRad = this.currentAngle * Math.PI / 180;
+        if (obj.distance < 0) {
+            // Left side (negative distance)
+            leftTorque += torque;
+        } else {
+            // Right side (positive distance)
+            rightTorque += torque;
+        }
+    });
 
-    // Calculate the projection point on the plank
-    // We want to find the closest point on the rotated plank line
-    const relativeX = mouseX - plankCenterX;
-    const relativeY = mouseY - plankCenterY;
+    // Calculate angle: difference in torques divided by constant
+    // Positive angle = tilting right, negative = tilting left
+    const rawAngle = (rightTorque - leftTorque) / CONFIG.TORQUE_DIVISOR;
 
-    // Project onto the plank (rotated line through center)
-    const cos = Math.cos(angleRad);
-    const sin = Math.sin(angleRad);
-    const projectedDistance = relativeX * cos + relativeY * sin;
-
-    // Clamp to plank width
-    const maxDist = CONFIG.PLANK_WIDTH / 2;
-    this.previewObject.style.display = 'none';
-    this.previewIndicator.style.display = 'none';
-}
-
-/**
- * Handle click events on the canvas area
- * Creates a new object projected onto the seesaw plank
- */
-handleCanvasClick(event) {
-    // Ignore clicks on the reset button
-    if (event.target.closest('#resetBtn')) return;
-
-    // Get click position relative to wrapper
-    const wrapperRect = this.seesawWrapper.getBoundingClientRect();
-    const clickX = event.clientX - wrapperRect.left;
-    const clickY = event.clientY - wrapperRect.top;
-
-    // Calculate projection onto plank (same logic as preview)
-    const plankCenterX = 300;
-    const plankCenterY = 175;
-
-    const angleRad = this.currentAngle * Math.PI / 180;
-    const relativeX = clickX - plankCenterX;
-    const relativeY = clickY - plankCenterY;
-
-    // Project onto the plank line
-    const cos = Math.cos(angleRad);
-    const sin = Math.sin(angleRad);
-    const projectedDistance = relativeX * cos + relativeY * sin;
-
-    // Clamp to plank width
-    const maxDist = CONFIG.PLANK_WIDTH / 2;
-    const distanceFromCenter = Math.max(-maxDist, Math.min(maxDist, projectedDistance));
-
-    // Create new object
-    const newObject = {
-        weight: this.nextWeight,
-        distance: distanceFromCenter,
-        let leftTorque = 0;
-        let rightTorque = 0;
-
-        // Sum up torques on each side
-        this.objects.forEach(obj => {
-            const torque = Math.abs(obj.weight * obj.distance);
-
-            if (obj.distance < 0) {
-                // Left side (negative distance)
-                leftTorque += torque;
-            } else {
-                // Right side (positive distance)
-                rightTorque += torque;
-            }
-        });
-
-        // Calculate angle: difference in torques divided by constant
-        // Positive angle = tilting right, negative = tilting left
-        const rawAngle = (rightTorque - leftTorque) / CONFIG.TORQUE_DIVISOR;
-
-        // Clamp angle to maximum tilt
-        this.currentAngle = Math.max(-CONFIG.MAX_TILT, Math.min(CONFIG.MAX_TILT, rawAngle));
-
-        // Apply rotation to plank
-        this.plank.style.transform = `translate(-50%, -50%) rotate(${this.currentAngle}deg)`;
-    }
-
+    // Clamp angle to maximum tilt
+ * Update all UI displays
         */
     updateUI() {
         // Calculate total weights on each side
@@ -254,11 +166,32 @@ handleCanvasClick(event) {
     /**
      * Reset the seesaw to initial state
      */
-    // Initialize the application when DOM is ready
-    document.addEventListener('DOMContentLoaded', () => {
-        // Create new simulator instance
-        const simulator = new SeesawSimulator();
+    resetSeesaw() {
+        // Clear all objects
+        this.objects = [];
+        this.currentAngle = 0;
+        this.nextWeight = this.generateRandomWeight();
 
-        // Log to console for debugging
-        console.log('Seesaw Simulator initialized with mouse preview');
-    });
+        // Reset visual state
+        this.plank.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+        this.objectsContainer.innerHTML = '';
+
+        // Update preview with new weight
+        if (this.previewObject) {
+            this.previewObject.textContent = `${this.nextWeight}kg`;
+        }
+
+        // Update UI and save
+        this.updateUI();
+        this.saveState();
+    }
+}
+
+// Initialize the application when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Create new simulator instance
+    const simulator = new SeesawSimulator();
+
+    // Log to console for debugging
+    console.log('Seesaw Simulator initialized with mouse preview');
+});
