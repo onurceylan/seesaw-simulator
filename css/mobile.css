@@ -1,0 +1,136 @@
+/* ========================================
+   MOBİL TELEFONLAR İÇİN AYARLAR
+   Ekran genişliği 768px'den küçükse
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    /* İstatistik kutularını 2 sütun yap (4 yerine) */
+    .stats-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 20px 15px;
+    }
+
+    /* İstatistik kutusu padding'ini küçült */
+    .stat-box {
+        padding: 15px 10px;
+    }
+
+    /* İstatistik yazı boyutlarını küçült */
+    .stat-label {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    /* Canvas alanının padding'ini azalt */
+    .canvas-container {
+        padding: 50px 20px;
+        min-height: 400px;
+    }
+
+    /* Tahterevalli wrapper'ını küçült */
+    #seesawWrapper {
+        width: 95vw;
+        /* Ekranın %95'i */
+        max-width: 450px;
+        height: 280px;
+    }
+
+    /* Tahterevalli tahtasını daha kısa yap */
+    #seesawPlank {
+        width: 320px;
+        height: 25px;
+    }
+
+    /* Pivot'u (destek noktası) küçült */
+    #pivot {
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-bottom: 26px solid #2c3e50;
+    }
+
+    /* Ağırlık objelerini küçült */
+    .weight-object,
+    .weight-preview {
+        width: 40px;
+        height: 40px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+
+    /* Landing indicator'ı küçült */
+    .landing-indicator {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* Footer padding'i azalt */
+    .footer {
+        padding: 18px 20px;
+    }
+
+    /* Reset butonunu küçült */
+    #resetBtn {
+        padding: 10px 20px;
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    #resetBtn svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* Çok küçük mobil cihazlar için (480px ve altı) */
+@media (max-width: 480px) {
+
+    /* İstatistik kutularını tek sütun yap */
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px 10px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    /* Canvas daha da küçült */
+    .canvas-container {
+        padding: 40px 15px;
+        min-height: 350px;
+    }
+
+    #seesawWrapper {
+        width: 98vw;
+        max-width: 350px;
+        height: 250px;
+    }
+
+    /* Tahta daha da küçük */
+    #seesawPlank {
+        width: 280px;
+        height: 22px;
+    }
+
+    /* Pivot çok küçük */
+    #pivot {
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-bottom: 22px solid #2c3e50;
+    }
+
+    /* Ağırlıklar çok küçük */
+    .weight-object,
+    .weight-preview {
+        width: 35px;
+        height: 35px;
+        font-size: 10px;
+    }
+}

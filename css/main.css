@@ -1,0 +1,285 @@
+/* ========================================
+   İSTATİSTİK KUTULARI
+   ======================================== */
+
+/* Üst kısımdaki 4 bilgi kutusu için container */
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    /* 4 eşit sütun */
+    gap: 20px;
+    padding: 30px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Her bir istatistik kutusu */
+.stat-box {
+    background: #f0f4f7;
+    border: 1px solid #e1e8ed;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    /* Hover efekti için geçiş animasyonu */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Kutu üzerine gelindiğinde hafif yukarı kalk */
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Kutu başlığı (LEFT WEIGHT, NEXT WEIGHT vs.) */
+.stat-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* Kutu değeri (sayılar) */
+.stat-value {
+    font-weight: bold;
+    font-size: 28px;
+    color: #2c3e50;
+}
+
+/* ========================================
+   TAHTEREVALLI ALANI
+   ======================================== */
+
+/* Ana çalışma alanı - Arka plan ve grid pattern */
+.canvas-container {
+    background: #e8eef2;
+    padding: 80px 40px;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: crosshair;
+    /* Fare imleci artı işareti */
+
+    /* Izgara deseni efekti */
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Mesafe işaretleyici çizgi */
+.canvas-container::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.1) 25%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.1) 75%,
+            transparent 100%);
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    /* Tıklamaları engelleme */
+}
+
+/* Tahterevalli wrapper'ı */
+#seesawWrapper {
+    position: relative;
+    width: 600px;
+    height: 350px;
+}
+
+/* Ağırlıkların konulacağı container */
+#objectsContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Tıklamaları engelle */
+    z-index: 10;
+}
+
+/* ========================================
+   TAHTEREVALLI TAHTASI
+   ======================================== */
+
+#seesawPlank {
+    position: absolute;
+    width: 450px;
+    height: 30px;
+    background: #6b5638;
+    /* Kahverengi tahta */
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    top: 50%;
+    left: 50%;
+    /* Ortadan dönsün */
+    transform-origin: center center;
+    transform: translate(-50%, -50%) rotate(0deg);
+    cursor: pointer;
+    /* Yumuşak dönme efekti */
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 5;
+}
+
+/* Tahta üzerine gelindiğinde gölge artsın */
+#seesawPlank:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   DESTEK NOKTASI (PIVOT)
+   ======================================== */
+
+/* Tahterevallinin altındaki üçgen destek */
+#pivot {
+    position: absolute;
+    width: 0;
+    height: 0;
+    /* CSS ile üçgen yapımı */
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 32px solid #2c3e50;
+    /* Koyu gri üçgen */
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* ========================================
+   AĞIRLIK OBJELERİ
+   ======================================== */
+
+/* Tahterevalli üzerindeki renkli toplar */
+.weight-object {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #5fa3d0;
+    /* Varsayılan mavi (JavaScript ile değişir) */
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    /* Yuvarlak yap */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    /* Gölge ile 3D efekti */
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    /* Düşme animasyonunu oynat */
+    animation: dropIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 15;
+}
+
+/* Fare ile takip edilen önizleme topu */
+.weight-preview {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #5fa3d0;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    /* JavaScript ile gösterilecek */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.6;
+    /* Yarı saydam */
+    z-index: 20;
+    /* Yumuşak geçiş */
+    transition: opacity 0.15s ease;
+}
+
+/* Kırmızı landing indicator noktası */
+.landing-indicator {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 100, 100, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 25;
+    /* Sürekli yanıp sönen animasyon */
+    animation: pulse 1s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 100, 100, 0.6);
+    /* JavaScript ile gösterilecek */
+    display: none;
+}
+
+
+/* ========================================
+   FOOTER VE RESET BUTONU
+   ======================================== */
+
+/* Alt kısım */
+.footer {
+    background: #8b9da8;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reset butonu */
+#resetBtn {
+    background: #34495e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    /* Buton için geçiş efekti */
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* İkon ile metin arası boşluk */
+}
+
+/* Buton üzerine gelindiğinde */
+#resetBtn:hover {
+    background: #475b6e;
+    /* Biraz daha açık renk */
+    transform: translateY(-1px);
+    /* Yukarı kalk */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Butona tıklandığında */
+#resetBtn:active {
+    transform: translateY(0);
+    /* Normal pozisyona dön */
+}
+
+/* Buton içindeki SVG ikonu */
+#resetBtn svg {
+    width: 16px;
+    height: 16px;
+}

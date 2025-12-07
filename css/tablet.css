@@ -1,0 +1,41 @@
+/* ========================================
+   TABLET CİHAZLAR İÇİN AYARLAR
+   Ekran genişliği 769px ile 1024px arasında
+   ======================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* İstatistik kutularını 2 sütun yap */
+    .stats-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 25px 35px;
+    }
+
+    /* İstatistik değer boyutunu küçült */
+    .stat-value {
+        font-size: 24px;
+    }
+
+    /* Tahterevalli wrapper'ını orta boyutta yap */
+    #seesawWrapper {
+        width: 85vw;
+        /* Ekranın %85'i */
+        max-width: 550px;
+    }
+
+    /* Tahterevalli tahtası orta boy */
+    #seesawPlank {
+        width: 400px;
+    }
+
+    /* Canvas padding'i azalt */
+    .canvas-container {
+        padding: 60px 30px;
+    }
+
+    /* Footer padding'i küçült */
+    .footer {
+        padding: 20px 30px;
+    }
+}
